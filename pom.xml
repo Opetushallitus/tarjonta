@@ -41,7 +41,6 @@
     <customfield.version>1.0.0</customfield.version>
     <cxf-codegen-plugin.version>3.3.0</cxf-codegen-plugin.version>
     <cxf.version>3.3.0</cxf.version>
-    <dbunit-maven-plugin.version>1.0-beta-3</dbunit-maven-plugin.version>
     <easymock.version>3.1</easymock.version>
     <ehcache-core.version>2.5.0</ehcache-core.version>
     <ehcache.version>2.5.0</ehcache.version>
@@ -58,7 +57,6 @@
     <hamcrest.version>1.3</hamcrest.version>
     <hibernate-jpa-2.0-api.version>1.0.1.Final</hibernate-jpa-2.0-api.version>
     <hibernate.version>4.1.0.Final</hibernate.version>
-    <hibernate4-maven-plugin.version>0.2.0</hibernate4-maven-plugin.version>
     <HikariCP.version>3.2.0</HikariCP.version>
     <hsqldb.version>2.0.0</hsqldb.version>
     <httpclient.version>4.5.2</httpclient.version>
@@ -116,7 +114,6 @@
     <spring-security.version>4.2.3.RELEASE</spring-security.version>
     <spring.version>4.3.10.RELEASE</spring.version>
     <springockito.version>1.0.4</springockito.version>
-    <sql-maven-plugin.version>1.5</sql-maven-plugin.version>
     <swagger_2.10.version>1.3.0</swagger_2.10.version>
     <vaadin-lazyquerycontainer.version>1.2.11</vaadin-lazyquerycontainer.version>
     <vaadin.theme.version>6.2</vaadin.theme.version>

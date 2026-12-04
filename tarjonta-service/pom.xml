@@ -679,44 +679,13 @@
                             </sources>
                         </configuration>
                     </execution>
-                </executions>
-            </plugin>
-
-            <plugin>
-                <groupId>de.smartics.maven.plugin</groupId>
-                <artifactId>hibernate4-maven-plugin</artifactId>
-                <version>${hibernate4-maven-plugin.version}</version>
-                <executions>
+                    <!-- build-parentin attach-schema-artifact-profiili liittäisi schema.ddl:n,
+                         jota ei enää generoida (hibernate4-maven-plugin poistettu) -->
                     <execution>
-                        <id>export</id>
-                        <phase>compile</phase>
-                        <goals>
-                            <goal>hbm2ddl</goal>
-                        </goals>
+                        <id>attach-artifacts</id>
+                        <phase>none</phase>
                     </execution>
                 </executions>
-                <configuration>
-                    <unitName>tarjonta</unitName>
-                    <createOutputFile>${project.build.directory}/hibernate3/sql/schema.ddl</createOutputFile>
-                    <dropOutputFile>${project.build.directory}/hibernate3/sql/drop.ddl</dropOutputFile>
-                </configuration>
-                <dependencies>
-                    <dependency>
-                        <groupId>org.hibernate</groupId>
-                        <artifactId>hibernate-core</artifactId>
-                        <version>${hibernate.version}</version>
-                    </dependency>
-                    <dependency>
-                        <groupId>org.hibernate</groupId>
-                        <artifactId>hibernate-ehcache</artifactId>
-                        <version>${hibernate.version}</version>
-                    </dependency>
-                    <dependency>
-                        <groupId>org.javassist</groupId>
-                        <artifactId>javassist</artifactId>
-                        <version>${javassist.version}</version>
-                    </dependency>
-                </dependencies>
             </plugin>
         </plugins>
     </build>
@@ -788,135 +757,7 @@
             </build>
 
         </profile>
-
-        <profile>
-            <id>import-testdata</id>
-            <activation>
-                <property>
-                    <name>import</name>
-                    <value>true</value>
-                </property>
-            </activation>
-            <build>
-                <plugins>
-
-                    <plugin>
-                        <groupId>org.codehaus.mojo</groupId>
-                        <artifactId>sql-maven-plugin</artifactId>
-                        <version>${sql-maven-plugin.version}</version>
-
-                        <dependencies>
-                            <dependency>
-                                <groupId>postgresql</groupId>
-                                <artifactId>postgresql</artifactId>
-                                <version>${postgresql.version}</version>
-                            </dependency>
-                        </dependencies>
-                        <configuration>
-                            <driver>org.postgresql.Driver</driver>
-                            <url>jdbc:postgresql:tarjonta</url>
-                            <autocommit>true</autocommit>
-                            <username>oph</username>
-                            <password>oph</password>
-                            <onError>continue</onError>
-                        </configuration>
-                        <executions>
-                            <execution>
-                                <id>drop-schema</id>
-                                <phase>compile</phase>
-                                <goals>
-                                    <goal>execute</goal>
-                                </goals>
-                                <configuration>
-                                    <sqlCommand>DROP SCHEMA public CASCADE</sqlCommand>
-                                    <onError>continue</onError>
-                                </configuration>
-                            </execution>
-                            <execution>
-                                <id>create-schema</id>
-                                <phase>compile</phase>
-                                <goals>
-                                    <goal>execute</goal>
-                                </goals>
-                                <configuration>
-                                    <sqlCommand>CREATE SCHEMA public</sqlCommand>
-                                </configuration>
-                            </execution>
-                            <execution>
-                                <id>create-db</id>
-                                <phase>compile</phase>
-                                <goals>
-                                    <goal>execute</goal>
-                                </goals>
-                                <configuration>
-                                    <srcFiles>
-                                        <srcFile>target/hibernate3/sql/schema.ddl</srcFile>
-                                    </srcFiles>
-                                </configuration>
-                            </execution>
-                            <execution>
-                                <id>setsequence-db</id>
-                                <phase>compile</phase>
-                                <goals>
-                                    <goal>execute</goal>
-                                </goals>
-                                <configuration>
-                                    <sqlCommand>SELECT setval('hibernate_sequence', 10000)</sqlCommand>
-                                </configuration>
-                            </execution>
-                        </executions>
-                    </plugin>
-                    <plugin>
-                        <groupId>org.codehaus.mojo</groupId>
-                        <artifactId>dbunit-maven-plugin</artifactId>
-                        <version>${dbunit-maven-plugin.version}</version>
-                        <dependencies>
-                            <dependency>
-                                <groupId>postgresql</groupId>
-                                <artifactId>postgresql</artifactId>
-                                <version>${postgresql.version}</version>
-                            </dependency>
-                        </dependencies>
-                        <executions>
-                            <execution>
-                                <id>import</id>
-                                <phase>compile</phase>
-                                <goals>
-                                    <goal>operation</goal>
-                                </goals>
-                                <configuration>
-                                    <verbose>true</verbose>
-                                    <format>flat</format>
-                                    <schema>public</schema>
-                                    <driver>org.postgresql.Driver</driver>
-                                    <src>src/test/resources/test-data.xml</src>
-                                    <type>INSERT</type>
-                                    <url>jdbc:postgresql:tarjonta</url>
-                                    <username>oph</username>
-                                    <password>oph</password>
-                                    <transaction>true</transaction>
-                                    <supportBatchStatement>true</supportBatchStatement>
-                                </configuration>
-                            </execution>
-                        </executions>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
     </profiles>
-
-    <pluginRepositories>
-        <pluginRepository>
-            <id>smartics</id>
-            <url>https://nexus.smartics.eu/nexus/content/groups/public-group</url>
-            <releases>
-                <enabled>true</enabled>
-            </releases>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
-        </pluginRepository>
-    </pluginRepositories>
 
     <repositories>
         <repository>
